@@ -253,3 +253,13 @@ Traza de `contarServicios(Cirugías)`. La última columna va desde la primera ll
 | Regresa de Cirugías | 3 | Vacía |
 
 El catálogo original tiene 9 servicios y 3 niveles contando la raíz. La prueba agrega Oftalmología dentro de Especializada en una copia y comprueba que aparecen 10 servicios, 4 niveles y la sangría del nuevo servicio.
+
+---
+
+## 10. Rutas y paquetes
+
+La búsqueda visita primero los servicios locales y luego cada rama en profundidad. Al hallar Gata, devuelve el servicio y la ruta queda `Patitas → Cirugías → Esterilización → Gata`. Peluquería devuelve `null`. El filtro incluye los límites de precio y produce cinco resultados entre $80.000 y $150.000.
+
+Cirugías suma $280.000 + $350.000 + $150.000 = $780.000. Con un descuento al final, el paquete cuesta $702.000. Si cada llamada aplica el descuento, Esterilización baja a $567.000 y Limpieza dental a $135.000. El descuento vuelve a aplicarse sobre $702.000 al regresar a Cirugías y deja un total incorrecto de $631.800.
+
+Con `c` categorías, `s` servicios y profundidad `h`, la búsqueda, la suma y el filtro tardan O(c + s) en el peor caso y usan O(h) cuadros de llamada. La ruta usa O(h) para el resultado y el filtro usa O(k) adicional para devolver sus k coincidencias.
