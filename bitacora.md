@@ -169,3 +169,23 @@ Una ejecución de `node pruebas/cola.js --comparar` con Node.js v26.13.0 produjo
 | Retirar 100.000 turnos | 1,353 ms · O(1) por operación | 513,599 ms · O(n) por operación con `shift` |
 
 `shift` desplaza los elementos restantes. Retirar todos los elementos así cuesta O(n²), mientras que vaciar la cola enlazada cuesta O(n). Consultar el primer elemento, el tamaño y si está vacía cuesta O(1) en ambas representaciones. Ambas almacenan O(n) datos.
+
+---
+
+## 6. Urgencias primero
+
+Cálculo manual para un consultorio con atenciones de 20 minutos. En cada inicio se registran primero todas las llegadas de esa hora o anteriores, y se toma el frente de urgencias si está disponible. Las llegadas durante una consulta esperan hasta que esta termina.
+
+| Inicio | Llegada | Mascota | Tipo | Espera (min) |
+| --- | --- | --- | --- | ---: |
+| 8:00 | 8:00 | Toby | General | 0 |
+| 8:20 | 8:10 | Luna | Urgencia | 10 |
+| 8:40 | 8:25 | Kira | Urgencia | 15 |
+| 9:00 | 9:00 | Rocky | Urgencia | 0 |
+| 9:20 | 8:05 | Max | General | 75 |
+| 9:40 | 8:20 | Simón | General | 80 |
+| 10:00 | 8:40 | Nala | General | 80 |
+
+A las 8:20 esperan Luna en urgencias y Max y Simón en generales. Sale Luna y los dos turnos generales siguen en su cola. A las 9:00 se registra a Rocky antes de elegir el siguiente turno, por lo que se atiende antes de Max, Simón y Nala.
+
+Promedio de urgencias: 25 / 3 = 8,33 min. Promedio de generales: 235 / 4 = 58,75 min. Las pruebas de `pruebas/recepcion.js` comparan el orden, el inicio y la espera de cada turno con el cálculo manual.
