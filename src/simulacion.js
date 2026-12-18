@@ -1,4 +1,6 @@
 const Recepcion = require("./Recepcion.js");
+const Editor = require("./Editor.js");
+const { crearRegistroInicial } = require("./reporte.js");
 
 const turnosSabado = [
     { mascota: "Toby", horaLlegada: 480, tipo: "general", motivo: "Control de vacunas" },
@@ -10,9 +12,11 @@ const turnosSabado = [
     { mascota: "Rocky", horaLlegada: 540, tipo: "urgencia", motivo: "Dificultad para respirar" }
 ];
 
-function simularAtencion(turnos, duracion = 20) {
+function simularAtencion(turnos, duracion = 20, {
+    recepcion = new Recepcion(),
+    alTerminar = () => {}
+} = {}) {
     const llegadas = [...turnos].sort((a, b) => a.horaLlegada - b.horaLlegada);
-    const recepcion = new Recepcion();
     const atenciones = [];
     const esperas = {
         urgencia: { total: 0, cantidad: 0 },
@@ -35,11 +39,13 @@ function simularAtencion(turnos, duracion = 20) {
         const turno = recepcion.llamarSiguiente();
         pendientes--;
         const minutosEspera = reloj - turno.horaLlegada;
-        atenciones.push({ ...turno, inicio: reloj, fin: reloj + duracion, minutosEspera });
+        const atencion = { ...turno, inicio: reloj, fin: reloj + duracion, minutosEspera };
+        atenciones.push(atencion);
         const grupo = esperas[turno.tipo];
         grupo.total += minutosEspera;
         grupo.cantidad++;
-        reloj += duracion;
+        reloj = atencion.fin;
+        alTerminar(atencion);
     }
 
     const promedios = {};
@@ -72,8 +78,57 @@ function mostrarReporte({ atenciones, promedios }) {
     }
 }
 
-if (require.main === module) {
-    mostrarReporte(simularAtencion(turnosSabado));
+function nombreHistorial(mascota) {
+    return mascota === "Toby" ? "Toby (perro)" : mascota;
 }
 
-module.exports = { simularAtencion, mostrarReporte, turnosSabado };
+function simularManana() {
+    const registro = crearRegistroInicial();
+    const recepcion = new Recepcion();
+    const editor = new Editor(registro);
+    let correccion;
+
+    const reporte = simularAtencion(turnosSabado, 20, {
+        recepcion,
+        alTerminar(turno) {
+            const { mascota, ...atencion } = turno;
+            // Toby ya tiene historial en la v0.1 bajo este nombre.
+            const historial = nombreHistorial(mascota);
+            if (mascota === "Toby") {
+                editor.agregar("Max", atencion);
+                const corregida = editor.deshacer();
+                correccion = { registradaEn: "Max", corregidaEn: historial, corregida };
+            }
+            editor.agregar(historial, atencion);
+        }
+    });
+
+    const salaVacia = recepcion.llamarSiguiente() === null;
+    return { reporte, registro, correccion, salaVacia };
+}
+
+function mostrarHistoriales(registro, atenciones) {
+    for (const { mascota } of atenciones) {
+        const nombre = nombreHistorial(mascota);
+        console.log("Historial de " + nombre);
+        registro.obtenerHistorial(nombre).recorrer(({ fecha, inicio, fin, motivo }) => {
+            const momento = fecha ?? formatearHora(inicio) + "–" + formatearHora(fin);
+            console.log("  " + momento + " · " + motivo);
+        });
+    }
+}
+
+if (require.main === module) {
+    const { reporte, registro, correccion, salaVacia } = simularManana();
+    mostrarReporte(reporte);
+    if (correccion?.corregida) {
+        console.log("Corrección: se deshizo el registro en " + correccion.registradaEn
+            + " y se guardó en " + correccion.corregidaEn + ".");
+    }
+    mostrarHistoriales(registro, reporte.atenciones);
+    if (salaVacia) {
+        console.log("Sala vacía: no hay turnos pendientes.");
+    }
+}
+
+module.exports = { simularAtencion, simularManana, turnosSabado };

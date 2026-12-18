@@ -210,3 +210,23 @@ La traza muestra las pilas de abajo hacia arriba. `+A` significa agregar A y `�
 | Rehacer | A, B, C | +A, +B, +C | ∅ |
 
 Mover una acción entre pilas cuesta O(1). Aplicarla o revertirla puede requerir un recorrido O(n) del historial de una mascota para eliminar o restaurar una atención en la posición correcta.
+
+---
+
+## 8. Recepción completa (v0.2)
+
+Cada atención dura 20 minutos y se registra al terminar. Se conservan las atenciones de la v0.1. En la primera consulta, la atención de Toby se agrega por error al historial de Max; deshacer la retira de Max y un registro nuevo la incorpora al historial de Toby. Max recibe su atención de revisión de piel cuando le llega el turno. Al terminar hay siete atenciones nuevas en los historiales correctos y un intento adicional de llamar al siguiente muestra que la sala está vacía.
+
+La consigna del sábado aporta horas, motivos y tipos de atención. Los historiales de la simulación muestran esos datos junto con los registros clínicos ya existentes.
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+| --- | --- | --- | --- |
+| Nodo | Enlace secuencial | Guarda el dato y la referencia siguiente | Crear o cambiar un enlace: O(1) |
+| ListaEnlazada | Secuencial | Historial de una mascota | Agregar al inicio o final: O(1); buscar, eliminar por condición o recorrer: O(n) |
+| Cola | FIFO | Turnos de urgencias o generales | Encolar, desencolar, consultar el frente y tamaño: O(1) |
+| Pila | LIFO | Acciones de deshacer y rehacer | Apilar, desapilar, consultar el tope y tamaño: O(1) |
+| RegistroClinico | Acceso por clave y listas secuenciales | Asocia cada mascota con su historial | Acceso por clave y registro al final: O(1) en promedio; listar m mascotas: O(m) |
+| Recepcion | Prioridad entre dos colas FIFO | Decide a quién llamar | Registrar y llamar: O(1) |
+| Editor | Dos pilas LIFO | Revierte y vuelve a aplicar cambios | Agregar: O(1) en promedio; eliminar por condición o restaurar una posición: O(n) en el peor caso |
+
+Aquí `n` es la cantidad de atenciones del historial de una mascota. Mover una acción entre pilas cuesta O(1); el costo total de deshacer o rehacer depende de la operación sobre la lista. La simulación ordena `t` turnos por llegada en O(t log t) y procesa sus eventos en O(t), sin contar las operaciones del editor.

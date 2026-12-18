@@ -2,8 +2,6 @@ const RegistroClinico = require("./RegistroClinico.js");
 
 const formatoPesos = (valor) => "$" + valor.toLocaleString("es-CO");
 
-const registro = new RegistroClinico();
-
 const datos = [
     ["Lola (gata)", "02/02", "Vacunación anual", "Dra. Ríos", 85000],
     ["Lola (gata)", "15/03", "Control de peso", "Dr. Gómez", 40000],
@@ -15,8 +13,12 @@ const datos = [
     ["Mía (gata)", "25/02", "Control posquirúrgico", "Dra. Ríos", 0]
 ];
 
-for (const [mascota, fecha, motivo, veterinario, costo] of datos) {
-    registro.registrarAtencion(mascota, { fecha, motivo, veterinario, costo });
+function crearRegistroInicial() {
+    const registro = new RegistroClinico();
+    for (const [mascota, fecha, motivo, veterinario, costo] of datos) {
+        registro.registrarAtencion(mascota, { fecha, motivo, veterinario, costo });
+    }
+    return registro;
 }
 
 const esVacuna = (atencion) => atencion.motivo === "Vacunación anual";
@@ -51,4 +53,8 @@ function generarReporte(registro) {
     }
 }
 
-generarReporte(registro);
+if (require.main === module) {
+    generarReporte(crearRegistroInicial());
+}
+
+module.exports = { crearRegistroInicial };
