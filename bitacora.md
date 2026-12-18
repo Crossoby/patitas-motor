@@ -144,3 +144,28 @@ flowchart LR
 | Eliminar la primera | O(1) | O(n) (`shift`) | La lista mueve la cabeza. El arreglo desplaza los demás elementos. |
 
 La lista gana al insertar al inicio y eliminar la primera. El arreglo gana al acceder por posición. Para historiales que crecen al final y se recorren completos, ambas son adecuadas.
+
+---
+
+## 5. La sala de espera
+
+| Operación | Frente → final | Frente | Final |
+| --- | --- | --- | --- |
+| Inicial | ∅ | null | null |
+| Encolar a Lola | Lola → null | Lola | Lola |
+| Encolar a Toby | Lola → Toby → null | Lola | Toby |
+| Encolar a Mía | Lola → Toby → Mía → null | Lola | Mía |
+| Desencolar a Lola | Toby → Mía → null | Toby | Mía |
+
+La cola reutiliza `Nodo`. Encolar enlaza directamente desde el final y desencolar mueve el frente al siguiente nodo. Al sacar el último turno quedan ambas referencias en `null`. FIFO significa que sale primero el turno que entró primero.
+
+### Medición con 100.000 turnos
+
+Una ejecución de `node pruebas/cola.js --comparar` con Node.js v26.13.0 produjo estos resultados. Los tiempos varían entre ejecuciones.
+
+| Operación | Cola enlazada | Arreglo |
+| --- | --- | --- |
+| Insertar 100.000 turnos | 9,367 ms · O(1) por operación | 2,083 ms · O(1) amortizado con `push` |
+| Retirar 100.000 turnos | 1,353 ms · O(1) por operación | 513,599 ms · O(n) por operación con `shift` |
+
+`shift` desplaza los elementos restantes. Retirar todos los elementos así cuesta O(n²), mientras que vaciar la cola enlazada cuesta O(n). Consultar el primer elemento, el tamaño y si está vacía cuesta O(1) en ambas representaciones. Ambas almacenan O(n) datos.
