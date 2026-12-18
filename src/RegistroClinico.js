@@ -18,6 +18,11 @@ class RegistroClinico {
         return this.historiales.get(mascota) || null;
     }
 
+    eliminarHistorialVacio(mascota) {
+        const historial = this.obtenerHistorial(mascota);
+        return historial !== null && historial.estaVacia() && this.historiales.delete(mascota);
+    }
+
     obtenerMascotas() {
         return [...this.historiales.keys()];
     }

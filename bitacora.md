@@ -189,3 +189,24 @@ Cálculo manual para un consultorio con atenciones de 20 minutos. En cada inicio
 A las 8:20 esperan Luna en urgencias y Max y Simón en generales. Sale Luna y los dos turnos generales siguen en su cola. A las 9:00 se registra a Rocky antes de elegir el siguiente turno, por lo que se atiende antes de Max, Simón y Nala.
 
 Promedio de urgencias: 25 / 3 = 8,33 min. Promedio de generales: 235 / 4 = 58,75 min. Las pruebas de `pruebas/recepcion.js` comparan el orden, el inicio y la espera de cada turno con el cálculo manual.
+
+---
+
+## 7. Deshacer y rehacer
+
+La pila usa nodos para leer y cambiar el tope en O(1), incluso al apilar. Con un arreglo, `push` es O(1) amortizado. Las acciones guardan la atención y la forma de restaurar su posición original. Cuando una acción nueva tiene éxito, se reemplaza la pila de rehacer por una vacía en O(1).
+
+La traza muestra las pilas de abajo hacia arriba. `+A` significa agregar A y `−A` significa eliminar A.
+
+| Paso | Historial (primero → último) | Deshacer (tope al final) | Rehacer (tope al final) |
+| --- | --- | --- | --- |
+| Agregar A | A | +A | ∅ |
+| Agregar B | A, B | +A, +B | ∅ |
+| Eliminar A | B | +A, +B, −A | ∅ |
+| Deshacer | A, B | +A, +B | −A |
+| Deshacer | A | +A | −A, +B |
+| Rehacer | A, B | +A, +B | −A |
+| Agregar C | A, B, C | +A, +B, +C | ∅ |
+| Rehacer | A, B, C | +A, +B, +C | ∅ |
+
+Mover una acción entre pilas cuesta O(1). Aplicarla o revertirla puede requerir un recorrido O(n) del historial de una mascota para eliminar o restaurar una atención en la posición correcta.
