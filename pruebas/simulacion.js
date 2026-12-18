@@ -1,8 +1,9 @@
 const assert = require("node:assert/strict");
 const { simularManana } = require("../src/simulacion.js");
 
-const { reporte, registro, correccion, salaVacia } = simularManana();
+const { reporte, registro, correccion, reaplicada, salaVacia } = simularManana();
 assert.deepEqual(correccion, { registradaEn: "Max", corregidaEn: "Toby (perro)", corregida: true });
+assert.equal(reaplicada, true);
 assert.equal(salaVacia, true);
 assert.equal(reporte.atenciones.length, 7);
 

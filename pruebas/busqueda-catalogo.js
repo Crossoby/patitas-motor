@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { catalogo, buscarServicio, rutaDeServicio, precioPaquete, serviciosEnRango } = require("../src/catalogo.js");
+const { catalogo, buscarServicio, rutaDeServicio, precioPaquete, serviciosEnRango } = require("../src/dominio/catalogo.js");
 
 const [, cirugias, vacunas] = catalogo.subcategorias;
 const [esterilizacion] = cirugias.subcategorias;

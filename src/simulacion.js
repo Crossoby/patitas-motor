@@ -1,5 +1,5 @@
-const Recepcion = require("./Recepcion.js");
-const Editor = require("./Editor.js");
+const Recepcion = require("./dominio/Recepcion.js");
+const Editor = require("./dominio/Editor.js");
 const { crearRegistroInicial } = require("./reporte.js");
 
 const turnosSabado = [
@@ -87,6 +87,7 @@ function simularManana() {
     const recepcion = new Recepcion();
     const editor = new Editor(registro);
     let correccion;
+    let reaplicada = false;
 
     const reporte = simularAtencion(turnosSabado, 20, {
         recepcion,
@@ -100,16 +101,21 @@ function simularManana() {
                 correccion = { registradaEn: "Max", corregidaEn: historial, corregida };
             }
             editor.agregar(historial, atencion);
+            if (mascota === "Toby" && editor.deshacer()) {
+                reaplicada = editor.rehacer();
+            }
         }
     });
 
     const salaVacia = recepcion.llamarSiguiente() === null;
-    return { reporte, registro, correccion, salaVacia };
+    return { reporte, registro, correccion, reaplicada, salaVacia };
 }
 
 function mostrarHistoriales(registro, atenciones) {
-    for (const { mascota } of atenciones) {
-        const nombre = nombreHistorial(mascota);
+    const nombres = atenciones
+        ? atenciones.map(({ mascota }) => nombreHistorial(mascota))
+        : registro.obtenerMascotas();
+    for (const nombre of new Set(nombres)) {
         console.log("Historial de " + nombre);
         registro.obtenerHistorial(nombre).recorrer(({ fecha, inicio, fin, motivo }) => {
             const momento = fecha ?? formatearHora(inicio) + "–" + formatearHora(fin);
@@ -131,4 +137,4 @@ if (require.main === module) {
     }
 }
 
-module.exports = { simularAtencion, simularManana, turnosSabado };
+module.exports = { simularAtencion, simularManana, mostrarReporte, mostrarHistoriales, turnosSabado };

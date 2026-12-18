@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
-const Editor = require("../src/Editor.js");
-const RegistroClinico = require("../src/RegistroClinico.js");
+const Editor = require("../src/dominio/Editor.js");
+const RegistroClinico = require("../src/dominio/RegistroClinico.js");
 
 const registro = new RegistroClinico();
 const editor = new Editor(registro);

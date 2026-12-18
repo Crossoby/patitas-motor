@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const Pila = require("../src/Pila.js");
+const Pila = require("../src/estructuras/Pila.js");
 
 const pila = new Pila();
 assert.equal(pila.estaVacia(), true);

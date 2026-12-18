@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const ListaEnlazada = require("../src/ListaEnlazada.js");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada.js");
 const { crearRegistroInicial } = require("../src/reporte.js");
 
 const registro = crearRegistroInicial();

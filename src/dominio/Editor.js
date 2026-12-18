@@ -1,4 +1,4 @@
-const Pila = require("./Pila.js");
+const Pila = require("../estructuras/Pila.js");
 
 function posicionBuscada(posicion) {
     let indice = 0;

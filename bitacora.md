@@ -282,3 +282,24 @@ En Node.js v26.13.0, la lista de 100.000 nodos devolvió 100.000 con `obtenerTam
 | Imprimir al revés | O(n) / O(n), con un arreglo auxiliar | O(n) / O(n), con la pila de llamadas | El recorrido normal del motor sigue siendo iterativo. El método inverso de este ejercicio es recursivo para historiales cortos. |
 
 La tabla usa el peor caso en las búsquedas. La alternativa iterativa inversa conserva el orden de los enlaces del historial.
+
+---
+
+## 12. Cierre de Patitas v1.0
+
+| Minirreto | Resultado | Estructura y motivo |
+| --- | --- | --- |
+| 1 | Enlacé las atenciones de Lola. | Cada nodo guarda el dato y el enlace a la siguiente atención. |
+| 2 | Implementé inserción y recorrido. | La lista guarda cabeza y cola para insertar en ambos extremos en O(1). |
+| 3 | Agregué búsqueda, inserción intermedia y eliminación con casos borde. | La lista conserva el nodo anterior durante la eliminación para volver a unir la cadena. |
+| 4 | Integré el registro y el reporte de los historiales. | Un Map encuentra el historial por mascota y cada lista mantiene el orden de sus atenciones. |
+| 5 | Implementé y medí la cola de turnos. | FIFO respeta la llegada y el nodo de frente permite retirar sin desplazar datos. |
+| 6 | Simulé urgencias y consultas con tiempos de espera. | Dos colas conservan el orden de cada grupo mientras la recepción da prioridad a urgencias. |
+| 7 | Guardé acciones reversibles. | Dos pilas recuperan primero la acción más reciente y una acción nueva limpia la pila de rehacer. |
+| 8 | Integré atención, corrección e historiales. | Recepción, editor y lista mantienen la prioridad, la reversibilidad y el historial de cada mascota. |
+| 9 | Recorrí el catálogo y medí sus niveles. | Las categorías anidadas representan una jerarquía que se recorre con llamadas recursivas. |
+| 10 | Obtuve rutas, paquetes y servicios por rango. | La búsqueda en profundidad se detiene al encontrar el servicio y la suma combina cada rama antes del descuento. |
+| 11 | Comparé iteración y recursión sobre los historiales. | La lista ya forma una cadena recursiva y el experimento de 100.000 nodos muestra el límite práctico de la pila. |
+| 12 | Reuní la demostración, la documentación y las pruebas. | Los módulos separan las estructuras reutilizables del dominio de la clínica. |
+
+La demostración imprime los cinco bloques. Registra las siete atenciones en los historiales correctos, comprueba el salón vacío y muestra el paquete Cirugías por $702.000. La suite final reúne las pruebas de los tres días.

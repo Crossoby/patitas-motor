@@ -1,4 +1,4 @@
-const Cola = require("./Cola.js");
+const Cola = require("../estructuras/Cola.js");
 
 class Recepcion {
     constructor() {

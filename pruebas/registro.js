@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const RegistroClinico = require("../src/RegistroClinico.js");
+const RegistroClinico = require("../src/dominio/RegistroClinico.js");
 
 const registro = new RegistroClinico();
 assert.equal(registro.obtenerHistorial("Lola"), null);

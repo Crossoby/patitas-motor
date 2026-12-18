@@ -1,31 +1,38 @@
-# Patitas
+# Patitas v1.0
 
-Motor en JavaScript para organizar los historiales clínicos y simular la recepción de la clínica veterinaria Patitas. Usa Node.js y módulos CommonJS. El código está en `src/`, las pruebas en `pruebas/` y las trazas y comparaciones en `bitacora.md`.
+Motor de consola para gestionar historiales de una clínica veterinaria, atender turnos con prioridad, corregir registros y consultar un catálogo de servicios. Funciona con JavaScript, Node.js 16 o posterior y módulos CommonJS. El proyecto usa únicamente módulos nativos de Node.js.
 
-## v0.1 · Historiales clínicos
-
-Cada mascota tiene una lista enlazada de atenciones. El reporte muestra el historial, la cantidad de atenciones, el costo total y la última vacunación registrada.
+## Ejecutar desde cero
 
 ```sh
-node src/reporte.js
-node pruebas/nodos.js
-node pruebas/lista.js
-node pruebas/registro.js
+git clone https://github.com/Crossoby/patitas-motor.git
+cd patitas-motor
+node demo.js
+node pruebas/todo.js
 ```
 
-## v0.2 · Recepción
+La demostración muestra las cinco secciones del lanzamiento. Las pruebas imprimen `OK` por suite y devuelven un código distinto de cero si aparece `FALLA`.
 
-La recepción simula siete turnos de la mañana del sábado. El consultorio atiende primero las urgencias que ya llegaron y respeta el orden de llegada dentro de cada tipo. La simulación imprime las horas de atención, los tiempos de espera y los historiales actualizados. El editor clínico permite deshacer y rehacer cambios. El ejemplo deshace una atención guardada en la mascota equivocada y la registra en la correcta.
+| Versión | Funcionalidad | Comando |
+| --- | --- | --- |
+| v0.1 | Historiales clínicos y reporte de costos y vacunas | `node src/reporte.js` |
+| v0.2 | Recepción prioritaria y corrección de registros | `node src/simulacion.js` |
+| v1.0 | Catálogo recursivo y demostración integrada | `node demo.js` |
 
-Desde la raíz del repositorio:
+`src/estructuras/` contiene Nodo, ListaEnlazada, Cola y Pila. `src/dominio/` contiene RegistroClinico, Recepcion, Editor y el catálogo. Los comandos de reporte y simulación permanecen en `src/`. La [bitácora](bitacora.md) reúne las trazas, las decisiones y los casos borde de los 12 minirretos.
 
-```sh
-node src/simulacion.js
-node pruebas/cola.js
-node pruebas/recepcion.js
-node pruebas/pila.js
-node pruebas/editor.js
-node pruebas/simulacion.js
-```
+## Estructuras y complejidad
 
-Para reproducir la comparación de la cola enlazada y un arreglo con 100.000 turnos, ejecuta `node pruebas/cola.js --comparar`.
+`n` es el tamaño de un historial, `m` el número de mascotas, `c` las categorías del catálogo, `s` los servicios, `h` la profundidad y `k` las coincidencias devueltas. El análisis supone que las condiciones y las operaciones locales tienen costo constante.
+
+| Estructura | Uso en Patitas | Operaciones principales y tiempo | Memoria auxiliar |
+| --- | --- | --- | --- |
+| Nodo | Guarda un dato y su enlace siguiente. | Crear o cambiar un enlace O(1). | O(1) por nodo. |
+| ListaEnlazada | Mantiene el orden de las atenciones. | Agregar en los extremos, leer tamaño y comprobar si está vacía O(1). Recorrer, buscar, insertar después de una coincidencia y eliminar O(n) en el peor caso. | O(1) auxiliar en las operaciones iterativas. Convertir a arreglo usa O(n). |
+| ListaEnlazada recursiva | Compara el uso de la pila de llamadas. | Contar, sumar costos, buscar e imprimir al revés O(n) en el peor caso. | O(n) en la pila en el peor caso. |
+| Cola | Atiende cada fila en orden de llegada (FIFO). | Encolar, desencolar, mirar el frente, leer tamaño y comprobar si está vacía O(1). | O(1) por operación. |
+| Pila | Guarda acciones en orden inverso al de registro (LIFO). | Apilar, desapilar, mirar el tope, leer tamaño y comprobar si está vacía O(1). | O(1) por operación. |
+| RegistroClinico (Map) | Encuentra el historial por mascota. | Obtener o registrar O(1) promedio. Enumerar mascotas O(m). | O(m) si se genera el arreglo de mascotas. |
+| Recepcion | Atiende primero la cola de urgencias. | Registrar y llamar al siguiente O(1). | O(1) por operación. |
+| Editor | Deshace y rehace cambios sin perder su posición. | Agregar O(1) promedio. Eliminar, deshacer o rehacer O(n) en el peor caso. | O(1) auxiliar por acción; el historial de acciones crece con las operaciones guardadas. |
+| Catálogo jerárquico | Agrupa servicios y calcula rutas y paquetes. | Contar y calcular profundidad O(c). Buscar, obtener ruta, sumar, filtrar y listar O(c + s) visitas más el texto generado al listar. | O(h) de pila; la ruta usa O(h) de salida y el filtro O(k). |
