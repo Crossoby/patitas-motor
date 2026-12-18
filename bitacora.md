@@ -96,3 +96,51 @@ Los tres métodos usan O(1) de espacio auxiliar y suponen que evaluar la condici
 ### Casos de prueba
 
 En `pruebas/lista.js` se revisan la lista vacía, el único nodo, la cabeza, un nodo intermedio, la cola y un dato inexistente. También se comprueba la inserción en medio y después de la cola, y que con datos repetidos solo se modifique la primera coincidencia.
+
+---
+
+## 4. Historiales completos (Minirreto 4)
+
+### Composición de clases
+
+`RegistroClinico` guarda un `Map` donde la clave es el nombre de la mascota y el valor es su `ListaEnlazada`. Cada lista contiene nodos con las atenciones en orden cronológico.
+
+```mermaid
+flowchart LR
+    R["RegistroClinico (Map)"] --> L1["Lola (gata)"]
+    R --> L2["Toby (perro)"]
+    R --> L3["Mía (gata)"]
+    L1 --> A1["02/02"] --> A2["15/03"] --> A3["20/05"] --> N1["null"]
+    L2 --> B1["10/01"] --> B2["12/01"] --> B3["05/04"] --> N2["null"]
+    L3 --> C1["18/02"] --> C2["25/02"] --> N3["null"]
+```
+
+### Resultados del reporte
+
+| Mascota | Atenciones | Costo total | Última vacunación |
+| --- | ---: | ---: | --- |
+| Lola (gata) | 3 | $275.000 | 02/02 |
+| Toby (perro) | 3 | $265.000 | 05/04 |
+| Mía (gata) | 2 | $280.000 | sin registro |
+
+### Casos borde
+
+- Una mascota nueva crea su historial al registrar la primera atención.
+- Una mascota sin historial devuelve `null` en `obtenerHistorial`.
+- Mía no tiene vacunas, así que `buscar` devuelve `null` y el reporte escribe "sin registro".
+- Una atención con costo 0 (control posquirúrgico de Mía) se registra y suma 0 al total.
+- La última vacunación se obtiene con `buscar`: primero se cuentan las vacunas con `recorrer` y luego `buscar` se detiene en la última, sin usar índices.
+
+### Lista enlazada vs. arreglo
+
+`n` es el número de atenciones y `k` la posición buscada. La lista enlazada guarda `cabeza` y `cola`.
+
+| Operación | Lista enlazada | Arreglo | Motivo |
+| --- | --- | --- | --- |
+| Agregar al final | O(1) | O(1) amortizado (`push`) | La lista usa la cola. El arreglo a veces debe crecer y copiar. |
+| Agregar al inicio | O(1) | O(n) (`unshift`) | La lista solo cambia la cabeza. El arreglo desplaza todos los elementos. |
+| Acceder a la atención k | O(k), hasta O(n) | O(1) | La lista debe recorrer desde la cabeza. El arreglo calcula la posición directamente. |
+| Buscar por condición | O(n) | O(n) | En ambas hay que revisar los elementos hasta encontrar una coincidencia. |
+| Eliminar la primera | O(1) | O(n) (`shift`) | La lista mueve la cabeza. El arreglo desplaza los demás elementos. |
+
+La lista gana al insertar al inicio y eliminar la primera. El arreglo gana al acceder por posición. Para historiales que crecen al final y se recorren completos, ambas son adecuadas.
