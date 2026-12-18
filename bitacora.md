@@ -263,3 +263,22 @@ La búsqueda visita primero los servicios locales y luego cada rama en profundid
 Cirugías suma $280.000 + $350.000 + $150.000 = $780.000. Con un descuento al final, el paquete cuesta $702.000. Si cada llamada aplica el descuento, Esterilización baja a $567.000 y Limpieza dental a $135.000. El descuento vuelve a aplicarse sobre $702.000 al regresar a Cirugías y deja un total incorrecto de $631.800.
 
 Con `c` categorías, `s` servicios y profundidad `h`, la búsqueda, la suma y el filtro tardan O(c + s) en el peor caso y usan O(h) cuadros de llamada. La ruta usa O(h) para el resultado y el filtro usa O(k) adicional para devolver sus k coincidencias.
+
+---
+
+## 11. Historial recursivo
+
+Cada auxiliar avanza por `siguiente`; al llegar a `null`, el conteo y la suma devuelven 0, la búsqueda devuelve `null` y la impresión termina. La búsqueda también termina en la primera coincidencia. Para imprimir al revés, cada llamada espera a que termine la siguiente y solo entonces imprime su atención. La pila de llamadas conserva los nodos pendientes.
+
+En Lola, las llamadas de costo avanzaron de $85.000 a $40.000 y después a $150.000. Desde el nodo nulo regresaron 0 → $150.000 → $190.000 → $275.000. La impresión usó el mismo descenso y mostró las fechas 20/05, 15/03 y 02/02 en el regreso. Los resultados coinciden con los iterativos en Lola, Toby y Mía.
+
+En Node.js v26.13.0, la lista de 100.000 nodos devolvió 100.000 con `obtenerTamanio()`. Al ejecutar `tamanioRecursivo()`, Node.js lanzó `RangeError: Maximum call stack size exceeded` antes de poder volver desde el último nodo. El auxiliar deja una llamada pendiente por nodo visitado, por lo que la profundidad crece en O(n) y supera la pila disponible.
+
+| Operación | Iterativa (tiempo / memoria auxiliar) | Recursiva (tiempo / memoria auxiliar) | Versión usada por el motor |
+| --- | --- | --- | --- |
+| Tamaño | O(1) / O(1), con contador | O(n) / O(n) | Contador mantenido al insertar y eliminar. |
+| Costo total | O(n) / O(1), con acumulador | O(n) / O(n) | Recorrido iterativo para historiales arbitrariamente largos. |
+| Búsqueda | O(n) / O(1) | O(n) / O(n) | Búsqueda iterativa con salida temprana. |
+| Imprimir al revés | O(n) / O(n), con un arreglo auxiliar | O(n) / O(n), con la pila de llamadas | El recorrido normal del motor sigue siendo iterativo. El método inverso de este ejercicio es recursivo para historiales cortos. |
+
+La tabla usa el peor caso en las búsquedas. La alternativa iterativa inversa conserva el orden de los enlaces del historial.

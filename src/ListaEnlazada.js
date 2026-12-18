@@ -68,6 +68,48 @@ class ListaEnlazada {
         return null;
     }
 
+    tamanioRecursivo() {
+        function contar(nodo) {
+            return nodo === null ? 0 : 1 + contar(nodo.siguiente);
+        }
+
+        return contar(this.cabeza);
+    }
+
+    costoTotalRecursivo() {
+        function sumar(nodo) {
+            return nodo === null ? 0 : (nodo.dato.costo ?? 0) + sumar(nodo.siguiente);
+        }
+
+        return sumar(this.cabeza);
+    }
+
+    buscarRecursivo(condicion) {
+        function buscar(nodo) {
+            if (nodo === null) {
+                return null;
+            }
+            if (condicion(nodo.dato)) {
+                return nodo.dato;
+            }
+            return buscar(nodo.siguiente);
+        }
+
+        return buscar(this.cabeza);
+    }
+
+    imprimirAlReves(escribir = console.log) {
+        function imprimir(nodo) {
+            if (nodo === null) {
+                return;
+            }
+            imprimir(nodo.siguiente);
+            escribir(nodo.dato);
+        }
+
+        imprimir(this.cabeza);
+    }
+
     insertarDespuesDe(condicion, dato) {
         let actual = this.cabeza;
 
