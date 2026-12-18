@@ -63,3 +63,36 @@ Al inicio, X apunta a la cabeza anterior y luego la cabeza pasa a ser X. Al fina
 | `obtenerTamanio` | O(1) | Lee el contador de nodos. |
 
 Las pruebas comparan el orden, los extremos y el tamaño de cada lista. El último enlace siempre debe ser `null`.
+
+---
+
+## 3. Corregir el historial (Minirreto 3)
+
+### Enlaces antes y después de eliminar
+
+| Caso | Antes | Después | Referencia que cambia |
+| --- | --- | --- | --- |
+| Eliminar la cabeza A | A → B → C → null | B → C → null | La cabeza pasa a B. |
+| Eliminar el nodo intermedio B | A → B → C → null | A → C → null | El siguiente de A pasa a ser C. |
+| Eliminar la cola C | A → B → C → null | A → B → null | B queda como cola y su siguiente queda en null. |
+| Eliminar el único nodo A | A → null | ∅ | Cabeza y cola quedan en null. |
+
+Al eliminar una atención, el tamaño baja en uno. Si la lista está vacía o no hay coincidencias, se devuelve `null` y la lista queda igual.
+
+### Insertar entre dos atenciones
+
+Para pasar de A → C → null a A → B → C → null, primero guardo en B el enlace a C y después conecto A con B. Si A era la cola, B pasa a ser la nueva cola.
+
+### Complejidad
+
+| Método | Mejor caso | Peor caso | Motivo |
+| --- | --- | --- | --- |
+| `buscar` | O(1) | O(n) | Se detiene en la primera coincidencia. Puede llegar hasta el final. |
+| `insertarDespuesDe` | O(1) | O(n) | Primero encuentra el nodo y después cambia los enlaces en tiempo constante. |
+| `eliminar` | O(1) | O(n) | Conserva el nodo anterior para volver a conectar la cadena. |
+
+Los tres métodos usan O(1) de espacio auxiliar y suponen que evaluar la condición cuesta O(1). Aunque la lista guarda la cola, desde ese nodo no se puede retroceder. Para eliminarla cuando hay varios nodos hay que recorrer la lista desde la cabeza hasta encontrar su antecesor.
+
+### Casos de prueba
+
+En `pruebas/lista.js` se revisan la lista vacía, el único nodo, la cabeza, un nodo intermedio, la cola y un dato inexistente. También se comprueba la inserción en medio y después de la cola, y que con datos repetidos solo se modifique la primera coincidencia.

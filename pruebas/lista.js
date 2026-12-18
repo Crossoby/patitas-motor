@@ -55,3 +55,53 @@ function probarInserciones() {
 
 probarInserciones();
 console.log("Pasaron los seis casos de inserción.");
+
+function probarEliminaciones() {
+    const casos = [
+        { datos: [], quitar: "A", resultado: null, quedan: [] },
+        { datos: ["A"], quitar: "A", resultado: "A", quedan: [] },
+        { datos: ["A", "B", "C"], quitar: "A", resultado: "A", quedan: ["B", "C"] },
+        { datos: ["A", "B", "C"], quitar: "B", resultado: "B", quedan: ["A", "C"] },
+        { datos: ["A", "B", "C"], quitar: "C", resultado: "C", quedan: ["A", "B"] },
+        { datos: ["A", "B"], quitar: "X", resultado: null, quedan: ["A", "B"] },
+        { datos: ["A", "B", "A"], quitar: "A", resultado: "A", quedan: ["B", "A"] }
+    ];
+
+    for (const caso of casos) {
+        const lista = crearLista(caso.datos);
+        const eliminado = lista.eliminar((dato) => dato === caso.quitar);
+        assert.equal(eliminado, caso.resultado);
+        verificarLista(lista, caso.quedan);
+
+        lista.agregarAlFinal("D");
+        verificarLista(lista, [...caso.quedan, "D"]);
+    }
+}
+
+function probarBusquedaEInsercion() {
+    const lista = crearLista([]);
+    const esA = (dato) => dato === "A";
+    assert.equal(lista.buscar(esA), null);
+    assert.equal(lista.insertarDespuesDe(esA, "B"), false);
+    verificarLista(lista, []);
+
+    lista.agregarAlInicio("A");
+    verificarLista(lista, ["A"]);
+    assert.equal(lista.insertarDespuesDe(esA, "C"), true);
+    verificarLista(lista, ["A", "C"]);
+    assert.equal(lista.insertarDespuesDe(esA, "B"), true);
+    verificarLista(lista, ["A", "B", "C"]);
+
+    assert.equal(lista.buscar((dato) => dato !== "A"), "B");
+    assert.equal(lista.buscar((dato) => dato === "X"), null);
+    assert.equal(lista.insertarDespuesDe((dato) => dato === "X", "D"), false);
+    verificarLista(lista, ["A", "B", "C"]);
+
+    const repetidos = crearLista(["A", "A"]);
+    assert.equal(repetidos.insertarDespuesDe(esA, "X"), true);
+    verificarLista(repetidos, ["A", "X", "A"]);
+}
+
+probarEliminaciones();
+probarBusquedaEInsercion();
+console.log("Pasaron las pruebas de búsqueda, inserción intermedia y eliminación.");
