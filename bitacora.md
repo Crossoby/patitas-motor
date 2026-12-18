@@ -230,3 +230,26 @@ La consigna del sábado aporta horas, motivos y tipos de atención. Los historia
 | Editor | Dos pilas LIFO | Revierte y vuelve a aplicar cambios | Agregar: O(1) en promedio; eliminar por condición o restaurar una posición: O(n) en el peor caso |
 
 Aquí `n` es la cantidad de atenciones del historial de una mascota. Mover una acción entre pilas cuesta O(1); el costo total de deshacer o rehacer depende de la operación sobre la lista. La simulación ordena `t` turnos por llegada en O(t log t) y procesa sus eventos en O(t), sin contar las operaciones del editor.
+
+---
+
+## 9. Catálogo anidado
+
+| Función | Caso base (sin subcategorías) | Reducción | Combinación |
+| --- | --- | --- | --- |
+| `contarServicios` | Devuelve la cantidad local. | Cuenta cada subcategoría. | Suma los resultados a la cantidad local. |
+| `listarCatalogo` | Imprime el nombre y los servicios locales. | Llama a la función para cada hija con un nivel más. | Imprime la categoría actual antes de sus hijas. |
+| `profundidad` | Devuelve 1. | Calcula la profundidad desde cada hija. | Toma el máximo y suma el nivel actual. |
+
+Traza de `contarServicios(Cirugías)`. La última columna va desde la primera llamada hasta la que está activa.
+
+| Evento | Resultado parcial | Pila de llamadas |
+| --- | ---: | --- |
+| Entra a Cirugías | 0 | Cirugías |
+| Entra a Esterilización | 2 | Cirugías → Esterilización |
+| Regresa de Esterilización | 2 | Cirugías |
+| Entra a Limpieza dental | 1 | Cirugías → Limpieza dental |
+| Regresa de Limpieza dental | 3 | Cirugías |
+| Regresa de Cirugías | 3 | Vacía |
+
+El catálogo original tiene 9 servicios y 3 niveles contando la raíz. La prueba agrega Oftalmología dentro de Especializada en una copia y comprueba que aparecen 10 servicios, 4 niveles y la sangría del nuevo servicio.
